@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Auto Insurance Rates - Save Up To 67% Today</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0EA5E9;
+            --light-blue: #38BDF8;
+            --dark-blue: #0284C7;
+            --white: #FFFFFF;
+            --off-white: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --success-green: #10B981;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #E0F2FE 0%, #FFFFFF 50%, #E0F2FE 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(56, 189, 248, 0.06) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.12),
+                        0 8px 24px rgba(0, 0, 0, 0.06);
+            animation: slideUp 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--light-blue), var(--primary-blue));
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            animation: fadeIn 0.8s ease-out 0.3s both;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        .badge svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--success-green);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 17px;
+            margin-bottom: 32px;
+            line-height: 1.6;
+            animation: fadeIn 0.8s ease-out 0.5s both;
+        }
+
+        .provider-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(56, 189, 248, 0.03));
+            border-radius: 16px;
+            border: 1px solid rgba(14, 165, 233, 0.1);
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        .provider {
+            text-align: center;
+            padding: 12px;
+            background: var(--white);
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .provider:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15);
+        }
+
+        .compare-label {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .step-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(14, 165, 233, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            width: 32px;
+            border-radius: 4px;
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeInSlide 0.5s ease-out;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option {
+            padding: 18px 24px;
+            border: 2px solid rgba(14, 165, 233, 0.2);
+            border-radius: 12px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-dark);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.15);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            border-color: var(--primary-blue);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
+        }
+
+        .cta-container {
+            display: none;
+            text-align: center;
+        }
+
+        .cta-container.active {
+            display: block;
+            animation: fadeInSlide 0.5s ease-out;
+        }
+
+        .savings-highlight {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+            border: 2px solid var(--success-green);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .savings-amount {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--success-green), #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .savings-text {
+            font-size: 18px;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 20px 48px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            text-align: center;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(14, 165, 233, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .disclaimer {
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--text-gray);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            background: none;
+            border: 2px solid rgba(14, 165, 233, 0.3);
+            color: var(--primary-blue);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .back-button:hover {
+            background: rgba(14, 165, 233, 0.05);
+            border-color: var(--primary-blue);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+
+            .provider-comparison {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .savings-amount {
+                font-size: 36px;
+            }
+
+            .cta-button {
+                padding: 18px 36px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="trust-badges">
+                <div class="badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                    <span>Free Comparison</span>
+                </div>
+                <div class="badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                    <span>No Hidden Fees</span>
+                </div>
+                <div class="badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                    <span>2 Min Process</span>
+                </div>
+            </div>
+
+            <h1>Find <span class="gradient-text">Cheaper Auto Insurance</span> in Minutes</h1>
+            <p class="subtitle">Compare rates and save up to 67% compared to leading providers</p>
+
+            <div class="compare-label">Compare Your Rate Against</div>
+            <div class="provider-comparison">
+                <div class="provider">GEICO</div>
+                <div class="provider">Progressive</div>
+                <div class="provider">State Farm</div>
+                <div class="provider">Allstate</div>
+                <div class="provider">Liberty</div>
+                <div class="provider">Farmers</div>
+            </div>
+
+            <div class="step-indicator">
+                <div class="step-dot active" data-step="1"></div>
+                <div class="step-dot" data-step="2"></div>
+                <div class="step-dot" data-step="3"></div>
+            </div>
+
+            <!-- Question 1: Age -->
+            <div class="question-container active" id="question-1">
+                <h2 class="question-title">What's your age?</h2>
+                <div class="options">
+                    <div class="option" data-age="under-18" onclick="selectAge('under-18')">Under 18</div>
+                    <div class="option" data-age="18-25" onclick="selectAge('18-25')">18 - 25</div>
+                    <div class="option" data-age="26-35" onclick="selectAge('26-35')">26 - 35</div>
+                    <div class="option" data-age="36-50" onclick="selectAge('36-50')">36 - 50</div>
+                    <div class="option" data-age="51+" onclick="selectAge('51+')">51+</div>
+                </div>
+            </div>
+
+            <!-- Question 2: Currently Insured -->
+            <div class="question-container" id="question-2">
+                <h2 class="question-title">Do you currently have auto insurance?</h2>
+                <div class="options">
+                    <div class="option" onclick="selectInsurance('yes')">Yes, I'm currently insured</div>
+                    <div class="option" onclick="selectInsurance('no')">No, I need new coverage</div>
+                </div>
+                <button class="back-button" onclick="goBack(2)">← Back</button>
+            </div>
+
+            <!-- Question 3: Vehicle Type -->
+            <div class="question-container" id="question-3">
+                <h2 class="question-title">What type of vehicle do you drive?</h2>
+                <div class="options">
+                    <div class="option" onclick="selectVehicle('car')">Car</div>
+                    <div class="option" onclick="selectVehicle('suv')">SUV / Truck</div>
+                    <div class="option" onclick="selectVehicle('motorcycle')">Motorcycle</div>
+                    <div class="option" onclick="selectVehicle('other')">Other</div>
+                </div>
+                <button class="back-button" onclick="goBack(3)">← Back</button>
+            </div>
+
+            <!-- CTA for qualified users (18-25) -->
+            <div class="cta-container" id="cta-qualified">
+                <div class="savings-highlight">
+                    <div class="savings-amount">Save 67%</div>
+                    <div class="savings-text">Average savings for drivers like you</div>
+                </div>
+                <a href="https://www.ch6rrl8trk.com/3KFRZ6/51GJL6/" class="cta-button" id="cta-link">
+                    Compare My Rate Now →
+                </a>
+                <p class="disclaimer">
+                    By clicking above, you agree to be contacted by insurance providers. 
+                    This is a free comparison service with no obligation to purchase.
+                </p>
+            </div>
+
+            <!-- CTA for non-qualified users -->
+            <div class="cta-container" id="cta-general">
+                <div class="savings-highlight">
+                    <div class="savings-amount">Save Big</div>
+                    <div class="savings-text">Compare rates from top providers</div>
+                </div>
+                <a href="https://www.ch6rrl8trk.com/3KFRZ6/51GJL6/" class="cta-button">
+                    Check for Cheaper Insurance →
+                </a>
+                <p class="disclaimer">
+                    By clicking above, you agree to be contacted by insurance providers. 
+                    This is a free comparison service with no obligation to purchase.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let userData = {
+            age: null,
+            insured: null,
+            vehicle: null
+        };
+
+        function updateStepIndicator(step) {
+            document.querySelectorAll('.step-dot').forEach((dot, index) => {
+                if (index + 1 <= step) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function selectAge(age) {
+            userData.age = age;
+            
+            // Clear previous selections
+            document.querySelectorAll('#question-1 .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Mark selected
+            event.target.classList.add('selected');
+            
+            // Move to next question after short delay
+            setTimeout(() => {
+                document.getElementById('question-1').classList.remove('active');
+                document.getElementById('question-2').classList.add('active');
+                currentStep = 2;
+                updateStepIndicator(2);
+            }, 400);
+        }
+
+        function selectInsurance(status) {
+            userData.insured = status;
+            
+            // Clear previous selections
+            document.querySelectorAll('#question-2 .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Mark selected
+            event.target.classList.add('selected');
+            
+            // Move to next question after short delay
+            setTimeout(() => {
+                document.getElementById('question-2').classList.remove('active');
+                document.getElementById('question-3').classList.add('active');
+                currentStep = 3;
+                updateStepIndicator(3);
+            }, 400);
+        }
+
+        function selectVehicle(vehicle) {
+            userData.vehicle = vehicle;
+            
+            // Clear previous selections
+            document.querySelectorAll('#question-3 .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Mark selected
+            event.target.classList.add('selected');
+            
+            // Show appropriate CTA based on age
+            setTimeout(() => {
+                document.getElementById('question-3').classList.remove('active');
+                
+                if (userData.age === '18-25') {
+                    document.getElementById('cta-qualified').classList.add('active');
+                } else {
+                    document.getElementById('cta-general').classList.add('active');
+                }
+            }, 400);
+        }
+
+        function goBack(fromStep) {
+            if (fromStep === 2) {
+                document.getElementById('question-2').classList.remove('active');
+                document.getElementById('question-1').classList.add('active');
+                currentStep = 1;
+                updateStepIndicator(1);
+            } else if (fromStep === 3) {
+                document.getElementById('question-3').classList.remove('active');
+                document.getElementById('question-2').classList.add('active');
+                currentStep = 2;
+                updateStepIndicator(2);
+            }
+        }
+    </script>
+</body>
+</html>
